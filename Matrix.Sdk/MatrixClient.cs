@@ -155,6 +155,19 @@ namespace Matrix.Sdk
             
         }
 
+        public async Task<string> SendFormattedMessageAsync(string roomId, string message, string formattedMessage, string replyToEventId=null)
+        {
+            string transactionId = CreateTransactionId();
+
+            EventResponse eventResponse = await _eventService.SendFormattedMessageAsync(_accessToken!,
+                roomId, transactionId, message, formattedMessage, replyToEventId, _cts.Token);
+
+            if (eventResponse.EventId == null)
+                throw new NullReferenceException(nameof(eventResponse.EventId));
+
+            return eventResponse.EventId;
+        }
+
         public async Task<string> SendReactionAsync(string roomId, string reaction, string replyToEventId)
         {
             string transactionId = CreateTransactionId();

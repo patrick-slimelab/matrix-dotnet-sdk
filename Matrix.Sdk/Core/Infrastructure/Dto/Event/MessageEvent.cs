@@ -8,8 +8,14 @@ namespace Matrix.Sdk.Core.Infrastructure.Dto.Event
     {
         public MessageType msgtype { get; } = MessageType;
         public string body { get; } = Message;
-        public string formatted_body { get; } = GetFormattedBody(Message);
+        public string formatted_body { get; private set; } = GetFormattedBody(Message);
         public string format = "org.matrix.custom.html";
+
+        public MessageEvent(MessageType messageType, string message, string formattedBody)
+            : this(messageType, message)
+        {
+            formatted_body = formattedBody;
+        }
         
         private static MarkdownPipeline pipeline = new MarkdownPipelineBuilder().DisableHtml().Build();
         public static string GetFormattedBody(string msg)

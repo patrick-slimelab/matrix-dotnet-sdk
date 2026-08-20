@@ -55,6 +55,21 @@ namespace Matrix.Sdk.Core.Infrastructure.Services
             return await httpClient.PutAsJsonAsync<EventResponse>(path, model, cancellationToken);
         }
 
+        public async Task<EventResponse> SendFormattedMessageAsync(string accessToken,
+            string roomId, string transactionId,
+            string message, string formattedMessage, string replyToEventId, CancellationToken cancellationToken)
+        {
+            const string eventType = "m.room.message";
+            var model = new MessageEvent(MessageType.Text, message, formattedMessage);
+            model.SetReplyTo(replyToEventId);
+
+            HttpClient httpClient = CreateHttpClient(accessToken);
+
+            var path = $"{ResourcePath}/rooms/{roomId}/send/{eventType}/{transactionId}";
+
+            return await httpClient.PutAsJsonAsync<EventResponse>(path, model, cancellationToken);
+        }
+
         public async Task<EventResponse> SendReactionAsync(string accessToken,
             string roomId, string transactionId,
             string reaction, string replyToEventId, CancellationToken cancellationToken)

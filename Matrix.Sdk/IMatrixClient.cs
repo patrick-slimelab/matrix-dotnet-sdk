@@ -45,6 +45,7 @@ namespace Matrix.Sdk
         Task<JoinRoomResponse> JoinTrustedPrivateRoomAsync(string roomId);
 
         Task<string> SendMessageAsync(string roomId, string message, string replyTo=null);
+        Task<string> SendFormattedMessageAsync(string roomId, string message, string formattedMessage, string replyTo=null);
         Task<string> SendImageAsync(string roomId, string filename, byte[] imageData, string replyToEventId=null);
         Task<string> SendFileAsync(string roomId, string filename, byte[] blob);
 
